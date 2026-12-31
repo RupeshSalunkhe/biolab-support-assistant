@@ -99,6 +99,6 @@ No React, Next.js, Vite, CSS frameworks, backend, database, external APIs, or em
 
 ## Supporting Deliverables
 
-- [PAGE_FACTS.md](PAGE_FACTS.md) — Verified facts extracted from `https://biolab.run/contact`.
-- [PAGE_IMPROVEMENTS.md](PAGE_IMPROVEMENTS.md) — Three suggested improvements to the original contact page.
+
+
 - [TEST_RESULTS.md](TEST_RESULTS.md) — Honest log of automated Chrome tests and manual checks still required.
