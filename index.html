@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioLab Support Assistant — Prepare a Clear Support Request</title>
+  <meta name="description" content="A simple, self-contained helper that guides BioLab.run visitors through the information needed to prepare a helpful support request. Prepares text only.">
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f0f4f9;
+      --bg-accent-soft: #eff6ff;
+      --bg-warning-soft: #fffbeb;
+      --bg-danger-soft: #fef2f2;
+      --bg-success-soft: #ecfdf5;
+
+      --border-default: #d6dfeb;
+      --border-strong: #9fb0c7;
+      --border-accent: #bfdbfe;
+      --border-warning: #fcd34d;
+      --border-danger: #fca5a5;
+      --border-success: #6ee7b7;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #4b5563;
+      --text-accent: #1d4ed8;
+      --text-accent-hover: #1e40af;
+      --text-warning: #78350f;
+      --text-danger: #991b1b;
+      --text-success: #065f46;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --focus-ring: #2563eb;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--text-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--text-accent-hover);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      padding: 0.06rem 0.3rem;
+      background-color: var(--bg-subtle);
+      border-radius: 4px;
+      color: var(--text-primary);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.75rem;
+      z-index: 1000;
+      padding: 0.65rem 1rem;
+      background: var(--text-primary);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+      transition: transform 0.15s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Layout container */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1.125rem;
+        padding-bottom: 1.125rem;
+      }
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-tagline {
+      margin: 0.2rem 0 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 1rem;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-accent);
+      background-color: var(--bg-accent-soft);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-pill);
+      line-height: 1.2;
+    }
+
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.25rem 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Main content */
+    main {
+      padding-top: 1.5rem;
+      padding-bottom: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      main {
+        padding-top: 2rem;
+        padding-bottom: 4rem;
+      }
+    }
+
+    /* Intro */
+    .intro-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .intro-section h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.625rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .intro-section h2 {
+        font-size: 2rem;
+      }
+    }
+
+    .intro-lead {
+      margin: 0 0 0.35rem;
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+
+    .intro-desc {
+      margin: 0 0 1rem;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
+    /* Notices */
+    .notice-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .notice-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+    }
+
+    .notice svg {
+      flex: 0 0 auto;
+      margin-top: 0.1rem;
+    }
+
+    .notice p {
+      margin: 0;
+    }
+
+    .notice-info {
+      background-color: var(--bg-accent-soft);
+      border-color: var(--border-accent);
+      color: #1e3a8a;
+    }
+
+    .notice-warning {
+      background-color: var(--bg-warning-soft);
+      border-color: var(--border-warning);
+      color: var(--text-warning);
+    }
+
+    /* Workspace grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 1.75rem;
+      }
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .preview-card {
+        position: sticky;
+        top: 1.25rem;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 1.25rem;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 1.5rem 1.75rem;
+      }
+    }
+
+    .card-header {
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    .card-header h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .card-header p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Form styling */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.2rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .field[hidden] {
+      display: none;
+    }
+
+    .field-conditional {
+      padding: 1rem;
+      background-color: var(--bg-accent-soft);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+    }
+
+    .field-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+    }
+
+    label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tag-optional {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .tag-example {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-accent);
+      background-color: var(--bg-accent-soft);
+      border: 1px solid var(--border-accent);
+      padding: 0.08rem 0.45rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .field-hint {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .field-hint strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .field-warning {
+      margin: 0.2rem 0 0;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--text-warning);
+      background-color: var(--bg-warning-soft);
+      border: 1px solid var(--border-warning);
+      border-radius: var(--radius-sm);
+    }
+
+    .field-error {
+      margin: 0.15rem 0 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-danger);
+    }
+
+    .field-error[hidden] {
+      display: none;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.625rem 0.8rem;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #64748b;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #64748b;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    input[aria-invalid="true"],
+    textarea[aria-invalid="true"] {
+      border-color: var(--text-danger);
+      background-color: var(--bg-danger-soft);
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    textarea.textarea-sm {
+      min-height: 92px;
+    }
+
+    /* Guided prompts box */
+    .prompts-box {
+      margin: 0.1rem 0 0.25rem;
+      padding: 0.7rem 0.9rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .prompts-box-title {
+      margin: 0 0 0.35rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .prompts-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.15rem 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .prompts-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .char-meta {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form-level alert */
+    .alert-box {
+      margin-bottom: 1.1rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+
+    .alert-box[hidden] {
+      display: none;
+    }
+
+    .alert-box p {
+      margin: 0;
+    }
+
+    .alert-error {
+      background-color: var(--bg-danger-soft);
+      border-color: var(--border-danger);
+      color: var(--text-danger);
+    }
+
+    .alert-success {
+      background-color: var(--bg-success-soft);
+      border-color: var(--border-success);
+      color: var(--text-success);
+    }
+
+    .alert-warning {
+      background-color: var(--bg-warning-soft);
+      border-color: var(--border-warning);
+      color: var(--text-warning);
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 520px) {
+      .button-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.625rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: #64748b;
+    }
+
+    .btn-danger-outline {
+      background-color: var(--bg-surface);
+      color: var(--text-danger);
+      border-color: var(--border-danger);
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--bg-danger-soft);
+    }
+
+    .btn-danger-solid {
+      background-color: #b91c1c;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    .btn-danger-solid:hover {
+      background-color: #991b1b;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Inline clear confirmation */
+    .confirm-panel {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      background-color: var(--bg-danger-soft);
+      border: 1px solid var(--border-danger);
+      border-radius: var(--radius-md);
+    }
+
+    .confirm-panel[hidden] {
+      display: none;
+    }
+
+    .confirm-panel p {
+      margin: 0 0 0.7rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-danger);
+    }
+
+    /* Preview Area */
+    .preview-empty {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      background-color: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .preview-empty p {
+      margin: 0;
+    }
+
+    .preview-empty .preview-empty-sub {
+      margin-top: 0.35rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .preview-output-wrap[hidden] {
+      display: none;
+    }
+
+    .preview-textarea {
+      width: 100%;
+      min-height: 290px;
+      padding: 0.95rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      resize: vertical;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-note {
+      margin: 0.75rem 0 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .status-banner {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      border: 1px solid transparent;
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    .status-banner.is-success {
+      background-color: var(--bg-success-soft);
+      border-color: var(--border-success);
+      color: var(--text-success);
+    }
+
+    .status-banner.is-warning {
+      background-color: var(--bg-warning-soft);
+      border-color: var(--border-warning);
+      color: var(--text-warning);
+    }
+
+    .status-banner.is-info {
+      background-color: var(--bg-accent-soft);
+      border-color: var(--border-accent);
+      color: #1e3a8a;
+    }
+
+    /* Official Contact Info Section */
+    .info-section {
+      margin-top: 2rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .info-item {
+      padding: 1rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .info-item h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .info-item p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .info-item p + p {
+      margin-top: 0.4rem;
+    }
+
+    .info-source {
+      margin: 1rem 0 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* Accordion ("Before contacting BioLab") */
+    .faq-section {
+      margin-top: 2rem;
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .accordion details {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .accordion details[open] {
+      border-color: var(--border-accent);
+      box-shadow: 0 1px 4px rgba(29, 78, 216, 0.06);
+    }
+
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 48px;
+      padding: 0.8rem 1rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      background-color: var(--bg-surface);
+    }
+
+    .accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion summary:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .accordion summary .chevron {
+      flex: 0 0 auto;
+      transition: transform 0.15s ease;
+      color: var(--text-muted);
+    }
+
+    .accordion details[open] summary {
+      background-color: var(--bg-accent-soft);
+      color: #1e3a8a;
+      border-bottom: 1px solid var(--border-accent);
+    }
+
+    .accordion details[open] summary .chevron {
+      transform: rotate(180deg);
+      color: var(--text-accent);
+    }
+
+    .accordion-panel {
+      padding: 0.9rem 1rem 1rem;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .accordion-panel p {
+      margin: 0;
+    }
+
+    .accordion-panel p + p {
+      margin-top: 0.5rem;
+    }
+
+    .accordion-panel ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .accordion-panel li + li {
+      margin-top: 0.25rem;
+    }
+
+    .not-specified {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-default);
+      padding: 1.5rem 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    /* Light laboratory palette with a restrained DNA illustration */
+    :root {
+      --bg-page: #f3f6fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f6fa;
+      --bg-accent-soft: #edf4fc;
+      --bg-warning-soft: #fbf3e5;
+      --bg-danger-soft: #fbefef;
+      --bg-success-soft: #edf5ef;
+      --border-default: #dce4ed;
+      --border-strong: #aab9ca;
+      --border-accent: #c4d6eb;
+      --border-warning: #e8d2a8;
+      --border-danger: #e4c2c2;
+      --border-success: #bdd4c2;
+      --text-primary: #172a41;
+      --text-secondary: #40546c;
+      --text-muted: #66788e;
+      --text-accent: #245fa8;
+      --text-accent-hover: #194a88;
+      --text-warning: #76521e;
+      --text-danger: #873c3c;
+      --text-success: #315d3d;
+      --accent: #245fa8;
+      --accent-hover: #194a88;
+      --focus-ring: #3778c8;
+      --shadow-sm: 0 2px 8px rgba(29, 55, 86, 0.045);
+      --shadow-md: 0 12px 32px rgba(29, 55, 86, 0.075);
+      --radius-sm: 7px;
+      --radius-md: 11px;
+      --radius-lg: 16px;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 9% 24%, rgba(184, 209, 237, 0.2), transparent 30rem),
+        radial-gradient(ellipse at 91% 61%, rgba(204, 221, 240, 0.2), transparent 34rem),
+        var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    a {
+      text-decoration-thickness: 1px;
+    }
+
+    .site-header {
+      background: rgba(255, 255, 255, 0.78);
+      border-bottom-color: #e1e7ef;
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      padding-top: 0.8rem;
+      padding-bottom: 0.8rem;
+    }
+
+    .brand {
+      position: relative;
+      padding-left: 2.8rem;
+    }
+
+    .brand::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 31px;
+      height: 39px;
+      transform: translateY(-50%);
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 44' fill='none'%3E%3Cpath d='M7 3c0 10 20 12 20 19S7 31 7 41M27 3c0 10-20 12-20 19s20 9 20 19' stroke='%23245fa8' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M10 8h14M7.5 15h19M7.5 29h19M10 36h14' stroke='%2396adc8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    .brand-title {
+      font-size: 1.14rem;
+      letter-spacing: -0.035em;
+    }
+
+    .brand-tagline {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .mode-badge {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .mode-badge svg {
+      color: var(--accent);
+    }
+
+    .header-link {
+      color: var(--text-accent);
+    }
+
+    main {
+      padding-top: 1.4rem;
+    }
+
+    .intro-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      border: 1px solid #d6e1ee;
+      border-radius: 21px;
+      background:
+        radial-gradient(ellipse at 87% 47%, rgba(122, 164, 211, 0.17), transparent 190px),
+        linear-gradient(115deg, #edf4fb 0%, #f8fafc 60%, #eaf1f8 100%);
+      box-shadow: 0 16px 36px rgba(29, 55, 86, 0.085);
+      color: var(--text-primary);
+    }
+
+    .intro-section::before {
+      content: "";
+      position: absolute;
+      top: 1.8rem;
+      bottom: 1.8rem;
+      left: 0;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #3975b7, #78abc9 55%, #c39b58);
+      opacity: 0.75;
+    }
+
+    .intro-section::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 2%;
+      right: 3%;
+      width: min(26%, 215px);
+      height: 64%;
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 360' fill='none'%3E%3Cpath d='M35 8C35 90 145 92 145 180S35 270 35 352M145 8C145 90 35 92 35 180s110 90 110 172' stroke='%234f88c4' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M45 32h90M58 67h64M82 103h16M55 138h70M35 180h110M55 222h70M82 257h16M58 293h64M45 328h90' stroke='%23b08b49' stroke-width='2.5' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E");
+      opacity: 0.43;
+      pointer-events: none;
+    }
+
+    .intro-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 0.8rem;
+      color: #3b6ea9;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .intro-kicker::after {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: #91abc7;
+    }
+
+    .intro-section h2 {
+      position: relative;
+      max-width: 700px;
+      margin-bottom: 0.65rem;
+      color: #192f4a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.3vw, 3.15rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .intro-lead {
+      position: relative;
+      max-width: 600px;
+      margin-bottom: 0.45rem;
+      color: #415873;
+      font-size: 1.05rem;
+    }
+
+    .intro-desc {
+      position: relative;
+      max-width: 650px;
+      margin-bottom: 1.35rem;
+      color: #566b81;
+      font-size: 0.9rem;
+    }
+
+    .notice-bar {
+      position: relative;
+      max-width: 970px;
+      gap: 0.7rem;
+    }
+
+    .notice {
+      padding: 0.78rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.81rem;
+    }
+
+    .notice-info {
+      border-color: #d6e3f1;
+      background: #ffffff;
+      color: #354d68;
+    }
+
+    .notice-info svg {
+      color: #356da9;
+    }
+
+    .notice-warning {
+      border-color: #e8d8b8;
+      background: #fffaf1;
+      color: #76521e;
+    }
+
+    .notice-warning svg {
+      color: #9a6d26;
+    }
+
+    .workspace {
+      gap: 1.2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 1.2rem;
+      }
+
+      .preview-card {
+        top: 1rem;
+      }
+    }
+
+    .card {
+      padding: clamp(1.2rem, 2.5vw, 1.8rem);
+      border-color: rgba(255, 255, 255, 0.94);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 16px 38px rgba(29, 55, 86, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(18px) saturate(138%);
+      backdrop-filter: blur(18px) saturate(138%);
+    }
+
+    .card-header {
+      margin-bottom: 1.35rem;
+      padding-bottom: 1rem;
+      border-bottom-color: #e8edf2;
+    }
+
+    .card-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .card-header p {
+      max-width: 70ch;
+    }
+
+    .form-grid,
+    .form-row-2 {
+      gap: 1.15rem;
+    }
+
+    .field {
+      gap: 0.42rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .tag-optional,
+    .tag-example {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #586a7d;
+      font-size: 0.7rem;
+      font-weight: 650;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+    }
+
+    .tag-example {
+      color: var(--text-accent);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      min-height: 47px;
+      padding: 0.7rem 0.82rem;
+      border-color: #cbd6e1;
+      border-radius: 7px;
+      background-color: #ffffff;
+      box-shadow: none;
+      font-size: 0.94rem;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(36, 95, 168, 0.13);
+    }
+
+    .field-conditional {
+      border-color: #cedded;
+      border-radius: 9px;
+      background: #f1f6fb;
+    }
+
+    .prompts-box {
+      border-color: #e1e7ee;
+      border-radius: 8px;
+      background: #f6f8fb;
+    }
+
+    .field-warning {
+      border-radius: 7px;
+    }
+
+    .btn {
+      min-height: 46px;
+      border-radius: 7px;
+      font-size: 0.89rem;
+      background-image: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.23) 49%, transparent 65%);
+      background-position: 115% 0;
+      background-size: 230% 100%;
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease,
+        border-color 180ms ease, color 180ms ease, background-position 520ms cubic-bezier(0.2, 0.75, 0.3, 1);
+    }
+
+    .btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      background-position: -15% 0;
+      box-shadow: 0 8px 18px rgba(29, 55, 86, 0.14);
+    }
+
+    .btn:not(:disabled):active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 2px 6px rgba(29, 55, 86, 0.12);
+    }
+
+    .btn:disabled {
+      background-position: 115% 0;
+    }
+
+    .btn-primary {
+      background-color: #245fa8;
+      box-shadow: 0 4px 12px rgba(36, 95, 168, 0.19);
+    }
+
+    .btn-primary:hover {
+      background-color: #194a88;
+    }
+
+    .btn-secondary {
+      border-color: #cbd6e1;
+      background-color: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
+      backdrop-filter: blur(12px) saturate(135%);
+    }
+
+    .preview-empty {
+      position: relative;
+      overflow: hidden;
+      padding: 1.5rem 1rem;
+      border: 1px dashed #c1cede;
+      border-radius: 10px;
+      background: rgba(246, 249, 253, 0.78);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      backdrop-filter: blur(14px) saturate(130%);
+    }
+
+    .preview-empty::before {
+      content: "";
+      display: block;
+      width: 31px;
+      height: 38px;
+      margin: 0 auto 0.65rem;
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 44' fill='none'%3E%3Cpath d='M7 3c0 10 20 12 20 19S7 31 7 41M27 3c0 10-20 12-20 19s20 9 20 19' stroke='%23245fa8' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M10 8h14M7.5 15h19M7.5 29h19M10 36h14' stroke='%2396adc8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+      opacity: 0.72;
+    }
+
+    .preview-textarea {
+      border-color: #d5dee9;
+      border-radius: 9px;
+      background: #f7f9fc;
+      font-size: 0.83rem;
+    }
+
+    .info-section,
+    .faq-section {
+      margin-top: 1.2rem;
+    }
+
+    .info-grid {
+      gap: 0.75rem;
+    }
+
+    .info-item {
+      padding: 1rem;
+      border-color: #e1e7ef;
+      border-radius: 11px;
+      background: rgba(247, 249, 252, 0.74);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+    }
+
+    .info-item h4 {
+      color: #315b89;
+      font-size: 0.83rem;
+      letter-spacing: 0.01em;
+    }
+
+    .accordion {
+      gap: 0.5rem;
+    }
+
+    .accordion details {
+      border-color: #e0e6ed;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+    }
+
+    .accordion details[open] {
+      border-color: #c3d6e9;
+      box-shadow: 0 2px 8px rgba(36, 85, 145, 0.06);
+    }
+
+    .accordion summary {
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .accordion details[open] summary {
+      border-bottom-color: #d5e2f0;
+      background: #f1f6fb;
+      color: #254f7e;
+    }
+
+    .not-specified {
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .site-footer {
+      margin-top: 2.5rem;
+      border-top-color: #dce4ed;
+      background: #edf1f6;
+    }
+
+    @media (max-width: 640px) {
+      .intro-section {
+        padding: 1.35rem 1.15rem;
+        border-radius: 13px;
+      }
+
+      .intro-section::after {
+        top: 0.75rem;
+        right: -0.5rem;
+        width: 25%;
+        height: 40%;
+        opacity: 0.22;
+      }
+
+      .intro-section h2 {
+        max-width: 85%;
+        font-size: 2.15rem;
+      }
+
+      .header-meta {
+        gap: 0.25rem 0.85rem;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .intro-section::after {
+        animation: dna-drift 7s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(63, 125, 190, 0.13) 0%, rgba(63, 125, 190, 0.055) 38%, transparent 72%);
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(var(--cursor-x, -300px), var(--cursor-y, -300px), 0) translate(-50%, -50%);
+        transition: opacity 180ms ease, transform 110ms cubic-bezier(0.2, 0.75, 0.3, 1);
+        will-change: transform, opacity;
+      }
+
+      body.has-cursor-glow::after {
+        opacity: 1;
+      }
+    }
+
+    @keyframes dna-drift {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(1deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand-title">BioLab Support Assistant</h1>
+        <p class="brand-tagline">Write a clearer support request in minutes.</p>
+      </div>
+      <div class="header-meta">
+        <span class="mode-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+          Prepares text only
+        </span>
+        <a class="header-link" href="https://biolab.run/contact" target="_blank" rel="noopener noreferrer">
+          Official BioLab contact page
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Introduction -->
+    <section class="intro-section" aria-labelledby="intro-heading">
+      <p class="intro-kicker">BioLab.run · Support</p>
+      <h2 id="intro-heading">Let&rsquo;s make your support request helpful.</h2>
+      <p class="intro-lead">Answer a few questions to prepare a clear message for the BioLab team.</p>
+      <p class="intro-desc">A simple helper that guides BioLab.run visitors through the information needed to prepare a helpful support request.</p>
+
+      <div class="notice-bar">
+        <div class="notice notice-info" role="note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <p><strong>This tool prepares text only.</strong> It does not send your request to BioLab. Everything stays in your browser until you copy it yourself.</p>
+        </div>
+        <div class="notice notice-warning" role="note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <p><strong>Privacy reminder:</strong> On its WhatsApp section, the official contact page states: &ldquo;Never send patient information, results or passwords there: we will not ask for them.&rdquo; Do not enter them in this helper either.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main workspace: Form + Preview -->
+    <div class="workspace">
+      <section class="card" aria-labelledby="form-heading">
+        <div class="card-header">
+          <h3 id="form-heading">Support request details</h3>
+          <p>Fill in only the details you want included in your prepared message. Fields left blank will be omitted.</p>
+        </div>
+
+        <div id="form-alert" class="alert-box alert-error" role="alert" hidden></div>
+
+        <form id="support-form" novalidate>
+          <div class="form-grid">
+            <!-- Row 1: Name & Organisation -->
+            <div class="form-row-2">
+              <!-- Field 1: Your name -->
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="user-name">Your name</label>
+                  <span class="tag-optional">Optional</span>
+                </div>
+                <input
+                  id="user-name"
+                  name="userName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Enter your name"
+                >
+              </div>
+
+              <!-- Field 2: Organisation name -->
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="organisation">Organisation name</label>
+                  <span class="tag-optional">Optional</span>
+                </div>
+                <input
+                  id="organisation"
+                  name="organisation"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="e.g. Example Genomics Lab"
+                  aria-describedby="organisation-hint"
+                >
+                <p id="organisation-hint" class="field-hint">
+                  <strong>Official guidance:</strong> Section 01 (Support) asks you to include your organisation&rsquo;s name when emailing <code>hi@biolab.run</code>. Placeholder above is a fictional example.
+                </p>
+              </div>
+            </div>
+
+            <!-- Field 3: Email address -->
+            <div class="field">
+              <div class="field-label-row">
+                <label for="user-email">Email address</label>
+                <span class="tag-optional">Optional</span>
+              </div>
+              <input
+                id="user-email"
+                name="userEmail"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="e.g. you@example.org"
+                aria-describedby="user-email-hint user-email-error"
+              >
+              <p id="user-email-hint" class="field-hint">
+                Checked for format only if entered. Nothing is emailed or transmitted. Placeholder is a fictional example.
+              </p>
+              <p id="user-email-error" class="field-error" hidden></p>
+            </div>
+
+            <!-- Field 4: What do you need help with? -->
+            <div class="field">
+              <div class="field-label-row">
+                <label for="category">What do you need help with?</label>
+                <span class="tag-optional">Optional</span>
+              </div>
+              <select id="category" name="category" aria-describedby="category-hint">
+                <option value="">Select a suggested category (optional)</option>
+                <option value="General question">General question</option>
+                <option value="Account or access">Account or access</option>
+                <option value="Run-related question">Run-related question</option>
+                <option value="Technical problem">Technical problem</option>
+                <option value="Other">Other</option>
+              </select>
+              <p id="category-hint" class="field-hint">
+                <strong>Helper note:</strong> These are suggested categories created for this helper, <em>not</em> official BioLab categories. The official contact page lists six section topics: Support, WhatsApp, Getting access, Privacy and data deletion, Security, and Company.
+              </p>
+            </div>
+
+            <!-- Field 5: Run number (conditional) -->
+            <div id="run-number-group" class="field field-conditional" hidden>
+              <div class="field-label-row">
+                <label for="run-number">Run number</label>
+                <span class="tag-optional">Optional</span>
+              </div>
+              <input
+                id="run-number"
+                name="runNumber"
+                type="text"
+                placeholder="Example from official page: R-0003"
+                aria-describedby="run-number-hint"
+              >
+              <p id="run-number-hint" class="field-hint">
+                <strong>Official guidance:</strong> Section 01 (Support) requests the run&rsquo;s number for run-related emails. <strong>R-0003</strong> is shown strictly as an example cited on the official BioLab.run contact page.
+              </p>
+            </div>
+
+            <!-- Field 6: Subject -->
+            <div class="field">
+              <div class="field-label-row">
+                <label for="subject">Subject</label>
+                <span class="tag-example">Placeholder is an example</span>
+              </div>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                placeholder="Example: Help with accessing my run"
+                aria-describedby="subject-hint"
+              >
+              <p id="subject-hint" class="field-hint">
+                Replace the example placeholder with a short summary of your request.
+              </p>
+            </div>
+
+            <!-- Field 7: Describe your question or problem -->
+            <div class="field">
+              <div class="field-label-row">
+                <label for="description">Describe your question or problem</label>
+                <span class="tag-optional">Recommended</span>
+              </div>
+              <div class="prompts-box" id="description-prompts">
+                <p class="prompts-box-title">Suggested prompts (created for this helper, not official BioLab requirements):</p>
+                <ul class="prompts-list">
+                  <li>What were you trying to do?</li>
+                  <li>What happened?</li>
+                  <li>What did you expect?</li>
+                  <li>When did the problem occur?</li>
+                </ul>
+              </div>
+              <textarea
+                id="description"
+                name="description"
+                rows="6"
+                placeholder="Example: Describe what happened and include any helpful context (without sensitive data)."
+                aria-describedby="description-prompts description-count"
+              ></textarea>
+              <div class="char-meta">
+                <span id="description-count">0 characters</span>
+              </div>
+            </div>
+
+            <!-- Field 8: Additional information -->
+            <div class="field">
+              <div class="field-label-row">
+                <label for="additional-info">Additional information</label>
+                <span class="tag-optional">Optional</span>
+              </div>
+              <textarea
+                id="additional-info"
+                name="additionalInfo"
+                class="textarea-sm"
+                rows="3"
+                placeholder="Example: Browser name, operating system, or steps already tried."
+                aria-describedby="additional-info-warning"
+              ></textarea>
+              <p id="additional-info-warning" class="field-warning">
+                <strong>Do not include passwords, patient information, or sensitive results.</strong> The official BioLab.run contact page (Section 02, WhatsApp) explicitly warns: &ldquo;Never send patient information, results or passwords there: we will not ask for them.&rdquo;
+              </p>
+            </div>
+
+            <!-- Actions -->
+            <div class="button-group">
+              <button type="submit" id="prepare-btn" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                Prepare support request
+              </button>
+              <button type="button" id="clear-btn" class="btn btn-danger-outline" aria-expanded="false" aria-controls="clear-confirm">
+                Clear form
+              </button>
+            </div>
+
+            <!-- Accessible inline clear confirmation -->
+            <div id="clear-confirm" class="confirm-panel" role="region" aria-labelledby="clear-confirm-text" hidden>
+              <p id="clear-confirm-text">Clear all entered information and reset your prepared message?</p>
+              <div class="button-group">
+                <button type="button" id="confirm-clear-btn" class="btn btn-danger-solid">Yes, clear form</button>
+                <button type="button" id="cancel-clear-btn" class="btn btn-secondary">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Preview Panel -->
+      <div class="side-column">
+        <section id="preview-section" class="card preview-card" aria-labelledby="preview-heading" tabindex="-1">
+          <div class="card-header">
+            <h3 id="preview-heading">Your prepared support request</h3>
+            <p>Review your message before copying it.</p>
+          </div>
+
+          <div id="preview-empty" class="preview-empty">
+            <p>No message prepared yet.</p>
+            <p class="preview-empty-sub">Enter your details in the form and select <strong>Prepare support request</strong> to generate clean text ready to copy.</p>
+          </div>
+
+          <div id="preview-output-wrap" class="preview-output-wrap" hidden>
+            <label for="prepared-message" class="sr-only">Prepared support request text</label>
+            <textarea
+              id="prepared-message"
+              class="preview-textarea"
+              readonly
+              aria-describedby="preview-safety-note"
+            ></textarea>
+
+            <div class="button-group">
+              <button type="button" id="copy-btn" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy message
+              </button>
+              <button type="button" id="edit-btn" class="btn btn-secondary">
+                Edit
+              </button>
+            </div>
+
+            <div id="copy-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+            <p id="preview-safety-note" class="preview-note">
+              This tool prepares text only and does not send emails or submit forms. When ready, paste your message into your email app to send to <a href="mailto:hi@biolab.run">hi@biolab.run</a> or into <a href="https://wa.me/15559393969" target="_blank" rel="noopener noreferrer">BioLab WhatsApp<span class="sr-only"> (opens in a new tab)</span></a> (never send patient information, results, or passwords on WhatsApp).
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Official Contact Information -->
+    <section class="card info-section" aria-labelledby="official-info-heading">
+      <div class="card-header">
+        <h3 id="official-info-heading">Official BioLab.run contact information</h3>
+        <p>Only details verified directly on <a href="https://biolab.run/contact" target="_blank" rel="noopener noreferrer">biolab.run/contact<span class="sr-only"> (opens in a new tab)</span></a> are listed below. This tool prepares text only and does not send your message.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <h4>Support email</h4>
+          <p><a href="mailto:hi@biolab.run">hi@biolab.run</a></p>
+          <p>Include your organisation&rsquo;s name and, for a run, its number (for example <strong>R-0003</strong>).</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Portal Help (signed-in users)</h4>
+          <p>Signed in? Open <strong>Help</strong> in the portal for the first-run guide and answers.</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Response time (Beta)</h4>
+          <p>Answers are sent on working days, usually within one working day during the Beta.</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Official WhatsApp</h4>
+          <p><a href="https://wa.me/15559393969" target="_blank" rel="noopener noreferrer">+1 555-939-3969<span class="sr-only"> (opens in a new tab)</span></a></p>
+          <p>Accepts WhatsApp messages and calls only &mdash; <strong>not</strong> ordinary phone calls or SMS. Most answers are automatic; you can ask for a person at any time.</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Privacy restriction (WhatsApp)</h4>
+          <p>&ldquo;Never send patient information, results or passwords there: we will not ask for them.&rdquo;</p>
+          <p>See <a href="https://trust.biolab.run/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://trust.biolab.run/legal/data-deletion" target="_blank" rel="noopener noreferrer">Data deletion<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Access, security &amp; company</h4>
+          <p>New user? <a href="https://biolab.run/sign-up" target="_blank" rel="noopener noreferrer">Sign up for free<span class="sr-only"> (opens in a new tab)</span></a> with email or Google to create an organisation or accept an invitation.</p>
+          <p>Security disclosures: <a href="mailto:hi@biolab.run">hi@biolab.run</a> (<a href="https://trust.biolab.run/security#disclosure" target="_blank" rel="noopener noreferrer">Security page<span class="sr-only"> (opens in a new tab)</span></a>).</p>
+          <p>Operated by WB Web Development Solutions Private Limited (India, CIN U72900OR2018PTC029769). Postal address: Dubai - Al Ain Road, Nadd Al Sheba 4, Dubai, United Arab Emirates.</p>
+        </div>
+      </div>
+
+      <p class="info-source">
+        Verified from <a href="https://biolab.run/contact" target="_blank" rel="noopener noreferrer">https://biolab.run/contact<span class="sr-only"> (opens in a new tab)</span></a> (page effective date: 22 December 2026) &middot; Reviewed: 31 December 2026.
+      </p>
+    </section>
+
+    <!-- Before contacting BioLab (Accordion) -->
+    <section class="card faq-section" aria-labelledby="faq-heading">
+      <div class="card-header">
+        <h3 id="faq-heading">Before contacting BioLab</h3>
+        <p>Answers below use only facts shown on the official contact page. Missing details are marked explicitly.</p>
+      </div>
+
+      <div class="accordion">
+        <details>
+          <summary>
+            <span>Where can I contact BioLab?</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-panel">
+            <p>During the Beta, the team can be reached via:</p>
+            <ul>
+              <li><strong>Email:</strong> <a href="mailto:hi@biolab.run">hi@biolab.run</a> (used for support, privacy/data deletion, and security).</li>
+              <li><strong>WhatsApp:</strong> <a href="https://wa.me/15559393969" target="_blank" rel="noopener noreferrer">+1 555-939-3969<span class="sr-only"> (opens in a new tab)</span></a> (WhatsApp messages and calls only, not ordinary phone calls or SMS; most answers are automatic, and you can ask for a person at any time).</li>
+              <li><strong>In-portal Help:</strong> If you are already signed in, open <strong>Help</strong> in the portal for the first-run guide and answers.</li>
+            </ul>
+            <p>New visitors can also <a href="https://biolab.run/sign-up" target="_blank" rel="noopener noreferrer">sign up for free<span class="sr-only"> (opens in a new tab)</span></a> with an email address or Google account.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>What information should I include?</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-panel">
+            <p>The contact page intro asks you to tell the team which of the page&rsquo;s topics you are writing about (Support, WhatsApp, Getting access, Privacy and data deletion, Security, or Company).</p>
+            <p>Section 01 (Support) asks you to email <code>hi@biolab.run</code> with your <strong>organisation&rsquo;s name</strong> and, for a run, its <strong>run number</strong> (for example <strong>R-0003</strong>).</p>
+            <p><span class="not-specified">Whether screenshots, logs, or other attachments should be included is not specified on the current contact page.</span></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>Do I need my organisation name?</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-panel">
+            <p>For email support requests, Section 01 (Support) asks you to include your organisation&rsquo;s name when writing to <a href="mailto:hi@biolab.run">hi@biolab.run</a>.</p>
+            <p>If you do not have an organisation yet, Section 03 (Getting access) notes that after signing up you can create your own organisation or accept an invitation to an existing one.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>Should I include a run number?</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-panel">
+            <p>Yes, when your email is about a run: Section 01 (Support) asks you to include its number (using <strong>R-0003</strong> as an example).</p>
+            <p><span class="not-specified">Where to locate a run number in the portal is not specified on the current contact page.</span></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>Where can signed-in users find help?</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-panel">
+            <p>Section 01 (Support) states: &ldquo;Signed in? Open <strong>Help</strong> in the portal for the first-run guide and answers.&rdquo;</p>
+            <p><span class="not-specified">A direct hyperlink to the portal is not provided inside Section 01 on the current contact page.</span></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>How long does a response usually take?</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-panel">
+            <p>Section 01 (Support) states: &ldquo;We answer on working days, usually within one working day during the Beta.&rdquo;</p>
+            <p><span class="not-specified">Exact working days, support hours, timezone, urgent escalation, and post-Beta response times are not specified on the current contact page.</span></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>What information should never be shared?</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-panel">
+            <p>Under Section 02 (WhatsApp), the official contact page states: &ldquo;Never send patient information, results or passwords there: we will not ask for them.&rdquo;</p>
+            <p><span class="not-specified">Whether this same wording applies as a separate rule for email is not explicitly specified on the current contact page.</span></p>
+            <p>As a precaution, this helper advises avoiding passwords, patient information, and sensitive results here as well.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>BioLab Support Assistant</strong> &mdash; A local text-preparation tool that sends and stores nothing.</p>
+      <p>Official facts reviewed from <a href="https://biolab.run/contact" target="_blank" rel="noopener noreferrer">https://biolab.run/contact<span class="sr-only"> (opens in a new tab)</span></a> (effective 22 December 2026) on 31 December 2026. This helper is not an official BioLab.run page.</p>
+    </div>
+  </footer>
+
+  <!-- Screen-reader live region for global status announcements -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const RUN_CATEGORY = "Run-related question";
+
+      const form = document.getElementById("support-form");
+      const formAlert = document.getElementById("form-alert");
+      const srAnnouncer = document.getElementById("sr-announcer");
+
+      const userNameInput = document.getElementById("user-name");
+      const organisationInput = document.getElementById("organisation");
+      const userEmailInput = document.getElementById("user-email");
+      const userEmailError = document.getElementById("user-email-error");
+      const categorySelect = document.getElementById("category");
+      const runNumberGroup = document.getElementById("run-number-group");
+      const runNumberInput = document.getElementById("run-number");
+      const subjectInput = document.getElementById("subject");
+      const descriptionInput = document.getElementById("description");
+      const descriptionCount = document.getElementById("description-count");
+      const additionalInfoInput = document.getElementById("additional-info");
+
+      const clearBtn = document.getElementById("clear-btn");
+      const clearConfirm = document.getElementById("clear-confirm");
+      const confirmClearBtn = document.getElementById("confirm-clear-btn");
+      const cancelClearBtn = document.getElementById("cancel-clear-btn");
+
+      const previewSection = document.getElementById("preview-section");
+      const previewEmpty = document.getElementById("preview-empty");
+      const previewOutputWrap = document.getElementById("preview-output-wrap");
+      const preparedMessage = document.getElementById("prepared-message");
+      const copyBtn = document.getElementById("copy-btn");
+      const editBtn = document.getElementById("edit-btn");
+      const copyStatus = document.getElementById("copy-status");
+
+      function announce(message) {
+        srAnnouncer.textContent = "";
+        window.setTimeout(function () {
+          srAnnouncer.textContent = message;
+        }, 30);
+      }
+
+      function updateCharCount() {
+        const len = descriptionInput.value.length;
+        descriptionCount.textContent = len === 1 ? "1 character" : len + " characters";
+      }
+
+      function updateRunNumberVisibility() {
+        const isRunRelated = categorySelect.value === RUN_CATEGORY;
+        runNumberGroup.hidden = !isRunRelated;
+      }
+
+      function clearEmailError() {
+        userEmailInput.removeAttribute("aria-invalid");
+        userEmailError.textContent = "";
+        userEmailError.hidden = true;
+      }
+
+      function showEmailError(msg) {
+        userEmailInput.setAttribute("aria-invalid", "true");
+        userEmailError.textContent = msg;
+        userEmailError.hidden = false;
+      }
+
+      function clearFormAlert() {
+        formAlert.textContent = "";
+        formAlert.hidden = true;
+      }
+
+      function showFormAlert(msg) {
+        formAlert.textContent = msg;
+        formAlert.hidden = false;
+      }
+
+      function hideCopyStatus() {
+        copyStatus.textContent = "";
+        copyStatus.className = "status-banner";
+        copyStatus.hidden = true;
+      }
+
+      function showCopyStatus(msg, type) {
+        copyStatus.textContent = msg;
+        copyStatus.className = "status-banner is-" + type;
+        copyStatus.hidden = false;
+      }
+
+      function isValidEmail(value) {
+        // Practical RFC-style check requiring local part, @, domain, and TLD
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      }
+
+      function buildMessageText(data) {
+        const blocks = [];
+
+        if (data.subject) {
+          blocks.push("Subject: " + data.subject);
+        }
+
+        blocks.push("Hello BioLab Support Team,");
+
+        if (data.userName) {
+          blocks.push("My name is " + data.userName + ".");
+        }
+
+        if (data.organisation) {
+          blocks.push("Organisation: " + data.organisation);
+        }
+
+        if (data.userEmail) {
+          blocks.push("Email: " + data.userEmail);
+        }
+
+        if (data.category) {
+          blocks.push("Support category: " + data.category);
+        }
+
+        if (data.category === RUN_CATEGORY && data.runNumber) {
+          blocks.push("Run number: " + data.runNumber);
+        }
+
+        if (data.description) {
+          blocks.push("My question or issue:\n\n" + data.description);
+        }
+
+        if (data.additionalInfo) {
+          blocks.push("Additional information:\n\n" + data.additionalInfo);
+        }
+
+        blocks.push("Thank you for your assistance.");
+
+        return blocks.join("\n\n");
+      }
+
+      function hasAnyContent(data) {
+        return Boolean(
+          data.userName ||
+          data.organisation ||
+          data.userEmail ||
+          data.category ||
+          (data.category === RUN_CATEGORY && data.runNumber) ||
+          data.subject ||
+          data.description ||
+          data.additionalInfo
+        );
+      }
+
+      function collectFormData() {
+        return {
+          userName: userNameInput.value.trim(),
+          organisation: organisationInput.value.trim(),
+          userEmail: userEmailInput.value.trim(),
+          category: categorySelect.value.trim(),
+          runNumber: runNumberInput.value.trim(),
+          subject: subjectInput.value.trim(),
+          description: descriptionInput.value.trim(),
+          additionalInfo: additionalInfoInput.value.trim()
+        };
+      }
+
+      function handleSubmit(event) {
+        event.preventDefault();
+        clearFormAlert();
+        clearEmailError();
+        hideCopyStatus();
+        closeClearConfirm(false);
+
+        const data = collectFormData();
+
+        if (data.userEmail && !isValidEmail(data.userEmail)) {
+          showEmailError("Please enter a valid email address (for example, name@example.org) or leave this field blank.");
+          showFormAlert("Please fix the email address format before preparing your support request.");
+          userEmailInput.focus();
+          announce("Validation error: please enter a valid email address or leave the email field blank.");
+          return;
+        }
+
+        if (!hasAnyContent(data)) {
+          showFormAlert("Please enter at least one detail (such as a subject or description) before preparing your support request.");
+          subjectInput.focus();
+          announce("Please enter at least one detail before preparing your support request.");
+          return;
+        }
+
+        const text = buildMessageText(data);
+        // Set via .value so user input is always treated as plain text (no HTML injection)
+        preparedMessage.value = text;
+        previewEmpty.hidden = true;
+        previewOutputWrap.hidden = false;
+
+        // Auto-size to fit wrapped lines cleanly without clipping short messages
+        preparedMessage.style.height = "auto";
+        const targetHeight = Math.min(Math.max(preparedMessage.scrollHeight + 10, 240), 580);
+        preparedMessage.style.height = targetHeight + "px";
+
+        announce("Your support request text is prepared. Review your message before copying it.");
+        previewSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        copyBtn.focus({ preventScroll: true });
+      }
+
+      function selectFallbackText() {
+        preparedMessage.focus();
+        preparedMessage.select();
+        try {
+          preparedMessage.setSelectionRange(0, preparedMessage.value.length);
+        } catch (err) {
+          // Ignore selection errors on unsupported environments
+        }
+      }
+
+      function tryLegacyCopy(text) {
+        // Attempt synchronous copy using the visible readonly textarea; returns true only if execCommand reports success
+        try {
+          selectFallbackText();
+          if (typeof document.execCommand === "function") {
+            return Boolean(document.execCommand("copy"));
+          }
+          return false;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      async function handleCopy() {
+        const text = preparedMessage.value;
+        if (!text) {
+          showCopyStatus("Prepare a support request before copying.", "warning");
+          return;
+        }
+
+        let copied = false;
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch (err) {
+            copied = false;
+          }
+        }
+
+        if (!copied) {
+          copied = tryLegacyCopy(text);
+        }
+
+        if (copied) {
+          showCopyStatus("Message copied to your clipboard. Paste it into your email app or WhatsApp when you are ready to send.", "success");
+          announce("Message copied to clipboard.");
+        } else {
+          selectFallbackText();
+          showCopyStatus("Automatic copying was blocked by your browser. The text has been selected above — press Ctrl+C (or Cmd+C on Mac) to copy it manually.", "warning");
+          announce("Automatic copy failed. The message text is selected; press Control C or Command C to copy manually.");
+        }
+      }
+
+      function handleEdit() {
+        hideCopyStatus();
+        userNameInput.focus();
+        userNameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        announce("Returned to the support request form. Your entered information is preserved.");
+      }
+
+      function openClearConfirm() {
+        clearConfirm.hidden = false;
+        clearBtn.setAttribute("aria-expanded", "true");
+        cancelClearBtn.focus();
+        announce("Confirmation required. Select Yes, clear form to erase all entered fields, or Cancel to keep them.");
+      }
+
+      function closeClearConfirm(restoreFocus) {
+        clearConfirm.hidden = true;
+        clearBtn.setAttribute("aria-expanded", "false");
+        if (restoreFocus) {
+          clearBtn.focus();
+        }
+      }
+
+      function handleClearConfirmed() {
+        form.reset();
+        updateRunNumberVisibility();
+        updateCharCount();
+        clearEmailError();
+        clearFormAlert();
+        hideCopyStatus();
+
+        preparedMessage.value = "";
+        preparedMessage.style.height = "";
+        previewOutputWrap.hidden = true;
+        previewEmpty.hidden = false;
+
+        closeClearConfirm(false);
+        userNameInput.focus();
+        announce("Form and prepared message have been cleared.");
+      }
+
+      // Event bindings
+      categorySelect.addEventListener("change", updateRunNumberVisibility);
+      descriptionInput.addEventListener("input", updateCharCount);
+      userEmailInput.addEventListener("input", function () {
+        if (userEmailInput.getAttribute("aria-invalid") === "true") {
+          const val = userEmailInput.value.trim();
+          if (!val || isValidEmail(val)) {
+            clearEmailError();
+            clearFormAlert();
+          }
+        }
+      });
+
+      form.addEventListener("submit", handleSubmit);
+      copyBtn.addEventListener("click", handleCopy);
+      editBtn.addEventListener("click", handleEdit);
+
+      clearBtn.addEventListener("click", function () {
+        if (clearConfirm.hidden) {
+          openClearConfirm();
+        } else {
+          closeClearConfirm(true);
+        }
+      });
+
+      cancelClearBtn.addEventListener("click", function () {
+        closeClearConfirm(true);
+        announce("Clear cancelled. Your information is preserved.");
+      });
+
+      confirmClearBtn.addEventListener("click", handleClearConfirmed);
+
+      clearConfirm.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeClearConfirm(true);
+          announce("Clear cancelled. Your information is preserved.");
+        }
+      });
+
+      const supportsCursorGlow = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (supportsCursorGlow) {
+        let cursorFrame = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+
+        window.addEventListener("pointermove", function (event) {
+          if (event.pointerType !== "mouse") {
+            return;
+          }
+
+          cursorX = event.clientX;
+          cursorY = event.clientY;
+
+          if (cursorFrame) {
+            return;
+          }
+
+          cursorFrame = window.requestAnimationFrame(function () {
+            document.documentElement.style.setProperty("--cursor-x", cursorX + "px");
+            document.documentElement.style.setProperty("--cursor-y", cursorY + "px");
+            document.body.classList.add("has-cursor-glow");
+            cursorFrame = 0;
+          });
+        }, { passive: true });
+
+        window.addEventListener("pointerleave", function () {
+          document.body.classList.remove("has-cursor-glow");
+        }, { passive: true });
+      }
+
+      // Initialize state
+      updateRunNumberVisibility();
+      updateCharCount();
+    })();
+  </script>
+</body>
+</html>
